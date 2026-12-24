@@ -13,15 +13,15 @@ jobs:
     name: Check & Review code
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v3
       - uses: actions/setup-go@v3
         with:
           go-version-file: go.mod
-      - uses: actions/checkout@v3
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v9
         with:
           # Required: the version of golangci-lint is required and must be specified without patch version: we always use the latest patch version.
-          version: v1.49
+          version: v2.16
 
           # Optional: working directory, useful for monorepos
           # working-directory: somedir
@@ -78,10 +78,10 @@ jobs:
         uses: actions/setup-go@v3
         with:
           go-version-file: go.mod
-      - uses: dominikh/staticcheck-action@v1.2.0
+      - uses: dominikh/staticcheck-action@v1.4.1
         with:
           install-go: false
-          version: "2022.1"
+          version: "2026.2.2"
   vet:
     name: Vet
     runs-on: ubuntu-latest
